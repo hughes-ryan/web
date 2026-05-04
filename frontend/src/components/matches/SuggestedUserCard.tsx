@@ -118,7 +118,7 @@ function SuggestedUserCard({ userID, refresh }) {
                     src={userDetails.imageUrl}
                     alt="Profile"
                 />
-                <h2 className="text-2xl break-words">
+                <h2 className="text-2xl break-all">
                     {userDetails.nickname}
                 </h2>
             </div>

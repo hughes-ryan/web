@@ -29,7 +29,7 @@ function ViewProfile({
 
                     {/* User Info */}
                     <div className="ml-8 mt-2">
-                        <h1 className="text-3xl font-bold">{user.nickname}</h1>
+                        <h1 className="text-3xl font-bold break-all">{user.nickname}</h1>
                         {showAllDetails && (<div className="mt-2 text-[#adaaaa] capitalize">
                             {user.age} • {user.gender} • {user.location}
                         </div>)}

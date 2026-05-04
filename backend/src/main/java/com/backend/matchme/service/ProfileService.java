@@ -87,8 +87,8 @@ public class ProfileService {
     }
 
     public ProfileResponseDTO editProfile(EditProfileDTO newProfileData) {
-        if(newProfileData.nickname().length() > 50) {
-            throw new InvalidProfileAttributeException("Nickname too Long. Max 50 char. current size = " + newProfileData.nickname().length() );
+        if(newProfileData.nickname().length() > 25) {
+            throw new InvalidProfileAttributeException("Nickname too Long. Max 25 characters(current size: " + newProfileData.nickname().length() + ")" );
         }
         if(newProfileData.bio().length() > 254) {
             throw new InvalidProfileAttributeException("Bio too long. Max 254 char. current size = " + newProfileData.bio().length());

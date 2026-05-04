@@ -158,7 +158,7 @@ function Connections() {
 
     return (
         <div className="flex h-full justify-center">
-            <section className="w-185 mx-3 my-3 px-5 py-3 rounded-xl flex flex-col items-center">
+            <section className="w-185 mx-3 my-3 px-5 py-3 rounded-xl flex flex-col items-center break-all">
                 <p className="text-[#C0FF00] text-2xl">connections</p>
 
                 <div>
