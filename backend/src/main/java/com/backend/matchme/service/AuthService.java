@@ -62,6 +62,9 @@ public class AuthService {
         if (registerRequestDTO.password().length() < 3) {
             throw new PasswordTooShortException("Password must be at least 3 characters long.");
         }
+        if (registerRequestDTO.email().length() > 50) {
+            throw new PasswordTooShortException("Email can't be longer than 50 characters");
+        }
 
         User user = new User();
         user.setEmail(registerRequestDTO.email());
