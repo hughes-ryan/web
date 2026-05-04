@@ -35,7 +35,7 @@ cp .env.example .env
 This file contains all required environment variables with placeholder values.
 
 It is safe to commit to Git and acts as a setup template.
-
+Note: JWT_SECRET must be atleast 32 characters long!
 ```
 DB_URL=jdbc:postgresql://127.0.0.1:5433/matchme  
 DB_USERNAME=your_db_username  
