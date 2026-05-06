@@ -27,7 +27,7 @@ public class User {
 
     private String location;
 
-    @OneToOne(mappedBy = "user")
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private Profile profile;
 
     @ElementCollection
