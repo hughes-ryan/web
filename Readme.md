@@ -1,17 +1,36 @@
 # Match-Me Web
+## Quick links:
+- [Overview](#overview)
+- [Matching Algorithm]()
+- [Setup](#backend-setup)
+- [Starting](#running-the-application)
+- [Usage](#frontend-usage)
+- [Contributors](#contributors)
+
+# Overview
 A full-stack recommendation application, to connect users based on their profile information.<br>
 It allows users to:
 - Register an account
 - View potential matches
 - Connect with other users
 - Chat with connections
-## Quick links:
-- [Setup](#backend-setup)
-- [Starting](#running-the-application)
-- [Usage](#frontend-usage)
-- [Contributors](#contributors)
-# Backend Setup
 
+# Matching Algorithm
+When finding the user a suitable suggestion, the system checks the following criteria:
+- Are they **"looking for"** the same thing?
+  - Users need to have at least one "looking for" in common
+  - This has a score multiplier of `50`
+- Do they have the same **interests**?
+  - Users need at least one interest in common to be recommended
+  - This has a score multiplier of `35`
+- Do they have similar **bios**?
+  - This compares the bios of the two users and if there is any overlap
+    - It is not required for users to have overlap in bios
+  - This has a score multiplier of `15`
+
+> Once all the above criteria are checked, a final score is returned which represents how strong of a match two users are.
+
+# Backend Setup
 This is a Spring Boot backend application using environment variables for configuration. Sensitive data is not stored in
 the repository.
 
@@ -31,23 +50,32 @@ You can copy the template:
 cp .env.example .env
 ```
 
+>**NB! .env is required** for the application to run
+
 ### .env.example
 This file contains all required environment variables with placeholder values.
 
 It is safe to commit to Git and acts as a setup template.
 Note: JWT_SECRET must be atleast 32 characters long!
 ```
-DB_URL=jdbc:postgresql://127.0.0.1:5433/matchme  
-DB_USERNAME=your_db_username  
+# Database Setup
+DB_URL=jdbc:postgresql://127.0.0.1:5433/matchme
+DB_USERNAME=your_db_username
 DB_PASSWORD=your_db_password
 
-CLOUDINARY_CLOUD_NAME=your_cloud_name  
-CLOUDINARY_API_KEY=your_api_key  
+# Database Seeding Controls
+DB_DATA_SEEDING_ACTION=seed
+
+# Cloudinary Setup
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
 CLOUDINARY_API_SECRET=your_api_secret
 
-JWT_SECRET=your_jwt_secret  
+# JWT Token Setup
+JWT_SECRET=your_jwt_secret
 JWT_EXPIRATION=1800000
 
+# Frontend CORS
 FRONTEND_URL=http://localhost:5173
 ``` 
 
@@ -59,7 +87,6 @@ CLOUDINARY_CLOUD_NAME=ddvukican
 CLOUDINARY_API_KEY=864197745289786
 CLOUDINARY_API_SECRET=dJyHD8io_OofCYLXLQI8hAtkTRk
 ```
-
 ### How it works
 
 At startup, the .env file is loaded and injected into system properties.
@@ -72,6 +99,8 @@ spring.datasource.url=${DB_URL}
 spring.datasource.username=${DB_USERNAME}  
 spring.datasource.password=${DB_PASSWORD}
 
+app.data-seeding.action=${DB_DATA_SEEDING_ACTION}
+
 cloudinary.cloud-name=${CLOUDINARY_CLOUD_NAME}  
 cloudinary.api-key=${CLOUDINARY_API_KEY}  
 cloudinary.api-secret=${CLOUDINARY_API_SECRET}
@@ -81,6 +110,22 @@ jwt.expiration=${JWT_EXPIRATION}
 
 app.frontend.url=${FRONTEND_URL}
 ```
+
+### Database Action Controller
+Inside the .env there is a controller for what action the database does on runtime:
+```
+# Database Runtime Action
+DB_DATA_SEEDING_ACTION=seed
+```
+DB_DATA_SEEDING_ACTION takes one of three options:
+- `seed`
+  - Seeds the database with fake user data
+- `clear`
+  - Clears all the databases
+- `none`
+  - No action is taken at runtime
+
+> **NB!** If an **invalid option** is used, **SpringBoot won't launch** as an IllegalArgumentException is thrown
 
 ## Running the application
 
@@ -125,7 +170,7 @@ npm run dev
 # Frontend Usage
 >Built using TypeScript, React & Tailwind
 
-### The frontend is run on http://localhost:5173
+The frontend is run on http://localhost:5173
 ## / (root)
 
 Here you can find the landing page where you can either log in or register.<br>

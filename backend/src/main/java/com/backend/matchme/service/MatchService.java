@@ -38,6 +38,7 @@ public class MatchService {
                 .filter(this::ready)
                 .filter(candidate -> sameLocation(me, candidate))
                 .filter(candidate -> compatibleLookingFor(me, candidate))
+                .filter(candidate -> hasCommonInterests(me, candidate))
                 .filter(candidate -> !isDismissed(user, candidate.getId()))
                 .filter(candidate -> !hasConnection(userId, candidate.getId()))
                 .map(candidate -> new MatchScore(candidate.getId(), score(me, candidate)))
@@ -97,6 +98,10 @@ public class MatchService {
             return 1d;
         }
         return overlapCollections(left.getLookingFor(), right.getLookingFor());
+    }
+
+    private boolean hasCommonInterests(Profile left, Profile right) {
+        return overlapCollections(left.getInterest(), right.getInterest()) > 0d;
     }
 
     private double overlapCollections(List<String> left, List<String> right) {

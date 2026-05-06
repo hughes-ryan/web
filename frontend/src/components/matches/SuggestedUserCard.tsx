@@ -124,7 +124,7 @@ function SuggestedUserCard({ userID, refresh }) {
             </div>
             <div className="flex-1">
                 <h3 className="text-[#D8FF80] text-sm mb-2">
-                    //common interests
+                    //interests
                 </h3>
 
                 <div className="flex flex-wrap gap-2">
