@@ -78,6 +78,7 @@ JWT_EXPIRATION=1800000
 # Frontend CORS
 FRONTEND_URL=http://localhost:5173
 ``` 
+> **NB!** The .env.example is only a template & missing variables will cause startup failure
 
 As we are using shared cloudinary cloud for profile
 picture in this school project, cloudinary keys are included.
@@ -158,14 +159,6 @@ Then start development server:
 ```
 npm run dev
 ```
-
-# Notes
-
-### .env is required to run the application
-
-- Never commit .env to version control.
-- .env.example is only a template
-- Missing variables will cause startup failure
 
 # Frontend Usage
 >Built using TypeScript, React & Tailwind
