@@ -1,7 +1,7 @@
 # Match-Me Web
 ## Quick links:
 - [Overview](#overview)
-- [Matching Algorithm]()
+- [Matching Algorithm](#matching-algorithm)
 - [Setup](#backend-setup)
 - [Starting](#running-the-application)
 - [Usage](#frontend-usage)
@@ -16,7 +16,24 @@ It allows users to:
 - Chat with connections
 
 # Matching Algorithm
-When finding the user a suitable suggestion, the system checks the following criteria:
+There are 5 biographical points used in the matching algorithm:
+- Bios
+- Interests
+- Looking for
+- Gender preference
+- Location
+
+> These points are split into two categories, **Gating** and **Scoring**
+
+## Gating Criteria
+- Do they live in the same **location**?
+  - Users need to live in the same location to be recommended
+- Do their **gender preferences** match?
+  - This compares gender preferences between two users
+  - A "male" user with a preference of "female" will only be recommended "female" users with a "male" gender preference.
+> If the location and gender preferences don't match, users won't be recommended regardless of the scoring criteria
+
+## Scoring Criteria
 - Are they **"looking for"** the same thing?
   - Users need to have at least one "looking for" in common
   - This has a score multiplier of `50`
