@@ -25,5 +25,11 @@ public final class ProfileOptions {
             "Reviewer",
             "Teammate"
     );
+
+    public static final List<String> GENDER_PREFERENCE_OPTIONS = List.of(
+            "male",
+            "female",
+            "other"
+    );
 }
 

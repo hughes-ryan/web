@@ -38,6 +38,7 @@ public class MatchService {
                 .filter(this::ready)
                 .filter(candidate -> sameLocation(me, candidate))
                 .filter(candidate -> compatibleLookingFor(me, candidate))
+                .filter(candidate -> compatibleGenderPreference(me, candidate))
                 .filter(candidate -> hasCommonInterests(me, candidate))
                 .filter(candidate -> !isDismissed(user, candidate.getId()))
                 .filter(candidate -> !hasConnection(userId, candidate.getId()))
@@ -62,6 +63,7 @@ public class MatchService {
                 && profile.getGender() != null && !profile.getGender().isBlank()
                 && profile.getLookingFor() != null && !profile.getLookingFor().isEmpty()
                 && profile.getInterest() != null && !profile.getInterest().isEmpty()
+                && profile.getGenderPreference() != null && !profile.getGenderPreference().isEmpty()
                 && profile.getAge() != null;
     }
 
@@ -86,6 +88,18 @@ public class MatchService {
 
     private boolean compatibleLookingFor(Profile left, Profile right) {
         return overlapLookingFor(left, right) > 0d;
+    }
+
+    private boolean compatibleGenderPreference(Profile left, Profile right) {
+        return acceptsGender(left, right.getGender()) && acceptsGender(right, left.getGender());
+    }
+
+    private boolean acceptsGender(Profile profile, String gender) {
+        Set<String> preferences = normalize(profile.getGenderPreference());
+        String cleanedGender = clean(gender);
+
+        if (preferences.isEmpty() || cleanedGender.isBlank()) return false;
+        return preferences.contains(cleanedGender);
     }
 
     private double overlapLookingFor(Profile left, Profile right) {

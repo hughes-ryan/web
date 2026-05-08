@@ -78,6 +78,7 @@ public class DataLoader implements CommandLineRunner {
         String[] locations = {"Tallinn", "Tartu", "Võru", "Pärnu", "Viimsi"};
         List<String> interests = ProfileOptions.INTEREST_OPTIONS;
         String[] genders = {"male", "female", "other"};
+        List<String> genderPreference = ProfileOptions.GENDER_PREFERENCE_OPTIONS;
         List<String> lookingForOpts = ProfileOptions.LOOKING_FOR_OPTIONS;
 
         Random random = new Random();
@@ -99,6 +100,7 @@ public class DataLoader implements CommandLineRunner {
         for (User user : users) {
             List<String> selectedInterests = randomSelection(interests, 1 + random.nextInt(interests.size()), random);
             String gender = genders[random.nextInt(genders.length)];
+            List<String> selectedGenderPreference = randomSelection(genderPreference, 1 + random.nextInt(2), random);
             List<String> selectedLookingFor = randomSelection(lookingForOpts, 1 + random.nextInt(3), random);
             String nickname = user.getEmail().split("@")[0];
             Profile profile = new Profile();
@@ -107,6 +109,7 @@ public class DataLoader implements CommandLineRunner {
             profile.setInterest(selectedInterests);
             profile.setAge(18 + random.nextInt(50));
             profile.setGender(gender);
+            profile.setGenderPreference(selectedGenderPreference);
             profile.setLookingFor(selectedLookingFor);
             profile.setBio("Hi, I'm " + nickname + ". I enjoy " + String.join(", ", selectedInterests).toLowerCase() + " and love exploring " + user.getLocation() + ".");
             profileRepository.save(profile);

@@ -13,6 +13,7 @@ public class ProfileMapper {
                 profile.getBio(),
                 profile.getAge(),
                 profile.getGender(),
+                profile.getGenderPreference(),
                 profile.getLookingFor(),
                 profile.getImageUrl(),
                 profile.getPublicId(),
