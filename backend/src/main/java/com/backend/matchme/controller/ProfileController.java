@@ -8,17 +8,13 @@ import com.backend.matchme.service.ProfileService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-
 import java.io.IOException;
-import java.util.List;
 
 @RestController
 public class ProfileController {
     private final ProfileService profileService;
-
     public ProfileController(ProfileService profileService) {
         this.profileService = profileService;
-
     }
 
     @GetMapping({"/me", "/me/profile", "/me/bio"})
@@ -50,10 +46,5 @@ public class ProfileController {
     @PostMapping("/profile/{id}/dismiss")
     public void dismiss(@PathVariable Long id) {
         profileService.dismiss(id);
-    }
-
-    @GetMapping("/profiles/search")
-    public List<ProfileResponseDTO> searchProfiles(@RequestParam String q) {
-        return profileService.searchProfiles(q);
     }
 }

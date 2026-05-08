@@ -27,13 +27,6 @@ public class UserController {
         this.authService = authService;
     }
 
-
-    @GetMapping("/users")
-    public List<RegisterResponseDTO> getAllUsers() {
-        return userService.findAll();
-    }
-
-
     @GetMapping("/users/{id}")
     public UserSummaryDTO getUsersById(@PathVariable Long id) {
         return profileService.findById(id);

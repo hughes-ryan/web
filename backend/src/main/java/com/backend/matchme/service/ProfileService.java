@@ -151,13 +151,6 @@ public class ProfileService {
         profileRepository.save(profile);
     }
 
-    public List<ProfileResponseDTO> searchProfiles(String q) {
-        return profileRepository.findByNicknameContainingIgnoreCase(q)
-                .stream()
-                .map(p -> ProfileMapper.toProfileResponseDTO(p, false))
-                .collect(Collectors.toList());
-    }
-
     private Profile getOrCreateProfile(User user) {
         return profileRepository.findById(user.getId()).orElseGet(() -> {
             Profile p = new Profile();
