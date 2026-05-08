@@ -7,7 +7,6 @@ public class ProfileMapper {
     public static ProfileResponseDTO toProfileResponseDTO(Profile profile, boolean isOwner) {
         return new ProfileResponseDTO(
                 profile.getId(),
-                (profile.getUser() != null && isOwner) ? profile.getUser().getEmail() : null,
                 profile.getNickname(),
                 profile.getInterest(),
                 profile.getBio(),

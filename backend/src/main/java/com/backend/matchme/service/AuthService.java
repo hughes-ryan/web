@@ -1,7 +1,5 @@
 package com.backend.matchme.service;
-
 import com.backend.matchme.dto.user.LoginResponseDTO;
-import com.backend.matchme.dto.user.RegisterResponseDTO;
 import com.backend.matchme.dto.user.registerRequestDTO;
 import com.backend.matchme.entity.Profile;
 import com.backend.matchme.entity.User;
@@ -12,33 +10,26 @@ import com.backend.matchme.exception.PasswordTooShortException;
 import com.backend.matchme.repository.ProfileRepository;
 import com.backend.matchme.repository.UserRepository;
 import io.jsonwebtoken.Claims;
-import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.MalformedJwtException;
-import io.jsonwebtoken.UnsupportedJwtException;
-
 import io.jsonwebtoken.security.Keys;
-import io.jsonwebtoken.security.SignatureException;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
-
 import javax.crypto.SecretKey;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
-
 import static io.jsonwebtoken.SignatureAlgorithm.HS256;
 
 @Service
 public class AuthService {
-
     private final UserRepository userRepository;
     private final BCryptPasswordEncoder bCryptPasswordEncoder;
     private final ProfileRepository profileRepository;
+
     @Value("${jwt.secret}")
     private String jwtSecret;
 
@@ -134,8 +125,6 @@ public class AuthService {
         } else {
             throw new InvalidCredentialsException("Invalid email or password");
         }
-
     }
-
 }
 

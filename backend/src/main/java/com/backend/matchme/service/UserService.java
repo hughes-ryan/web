@@ -1,38 +1,23 @@
 package com.backend.matchme.service;
-
 import com.backend.matchme.dto.user.ChangeEmailDTO;
 import com.backend.matchme.dto.user.ChangePasswordDTO;
-import com.backend.matchme.dto.user.registerRequestDTO;
-import com.backend.matchme.dto.user.RegisterResponseDTO;
-import com.backend.matchme.entity.Profile;
 import com.backend.matchme.entity.User;
 import com.backend.matchme.exception.*;
-import com.backend.matchme.repository.ProfileRepository;
 import com.backend.matchme.repository.UserRepository;
 import com.backend.matchme.utils.GetAuthPrinciple;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.nio.file.AccessDeniedException;
-import java.util.List;
-
 @Service
 public class UserService {
-    private static final Logger log = LoggerFactory.getLogger(UserService.class);
     private final UserRepository userRepository;
     private final BCryptPasswordEncoder bCryptPasswordEncoder;
     private final GetAuthPrinciple getAuthPrinciple;
 
-    public UserService(UserRepository userRepository, BCryptPasswordEncoder bCryptPasswordEncoder, ProfileRepository profileRepository, GetAuthPrinciple getAuthPrinciple) {
+    public UserService(UserRepository userRepository, BCryptPasswordEncoder bCryptPasswordEncoder, GetAuthPrinciple getAuthPrinciple) {
         this.userRepository = userRepository;
         this.bCryptPasswordEncoder = bCryptPasswordEncoder;
         this.getAuthPrinciple = getAuthPrinciple;
-    }
-
-    public List<RegisterResponseDTO> findAll() {
-        return userRepository.findAll().stream().map(user -> new RegisterResponseDTO(user.getId(), user.getEmail(), user.getLocation())).toList();
     }
 
     public void deleteUser() throws NoPermissionsException {
@@ -77,11 +62,4 @@ public class UserService {
         System.out.println("Email changed successfully!");
 
     }
-
-    public RegisterResponseDTO getUser() throws NoPermissionsException {
-        User user = getAuthPrinciple.getAuthenticatedUser();
-        return new RegisterResponseDTO(user.getId(), user.getEmail(), user.getLocation());
-    }
-
-
 }
