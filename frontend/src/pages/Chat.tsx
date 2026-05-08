@@ -65,6 +65,12 @@ function Chat() {
                         type="text"
                         value={userInput}
                         onChange={(event) => setUserInput(event.target.value)}
+                        onKeyDown={(event) => {
+                            if (event.key === 'Enter') {
+                                event.preventDefault();
+                                handleSendMessage();
+                            }
+                        }}
                         className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-[#b0aeac] sm:text-base"
                         placeholder="Write your message here"
                     />
