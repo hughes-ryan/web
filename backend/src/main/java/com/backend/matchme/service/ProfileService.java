@@ -37,6 +37,7 @@ public class ProfileService {
     private static final Set<String> ALLOWED_TYPES = Set.of("image/jpeg", "image/png");
     private static final Set<String> ALLOWED_INTERESTS = Set.copyOf(ProfileOptions.INTEREST_OPTIONS);
     private static final Set<String> ALLOWED_LOOKING_FOR = Set.copyOf(ProfileOptions.LOOKING_FOR_OPTIONS);
+    private static final Set<String> ALLOWED_GENDER_PREF = Set.copyOf(ProfileOptions.GENDER_PREFERENCE_OPTIONS);
 
     private final ProfileRepository profileRepository;
     private final UserRepository userRepository;
@@ -107,6 +108,7 @@ public class ProfileService {
         profile.setInterest(normalizeAndValidateList(newProfileData.interest(), ALLOWED_INTERESTS, "interest"));
         profile.setAge(newProfileData.age());
         profile.setGender(newProfileData.gender());
+        profile.setGenderPreference(normalizeAndValidateList(newProfileData.genderPreference(), ALLOWED_GENDER_PREF, "genderPreference"));
         profile.setBio(newProfileData.bio());
         profile.setLookingFor(normalizeAndValidateList(newProfileData.lookingFor(), ALLOWED_LOOKING_FOR, "lookingFor"));
         if (newProfileData.location() != null) user.setLocation(newProfileData.location());

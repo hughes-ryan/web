@@ -48,6 +48,14 @@ public class Profile {
     @Column(name = "looking_for")
     private List<String> lookingFor = new ArrayList<>();
 
+    @ElementCollection
+    @CollectionTable(
+            name = "profile_gender_preference",
+            joinColumns = @JoinColumn(name = "user_id")
+    )
+    @Column(name = "gender_preference")
+    private List<String> genderPreference = new ArrayList<>();
+
     @OneToOne(fetch = FetchType.LAZY)
     @MapsId
     @JoinColumn(name = "user_id")

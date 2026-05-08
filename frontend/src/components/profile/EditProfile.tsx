@@ -14,6 +14,7 @@ function EditProfile({userDetails, viewChange, needsRefresh}) {
         bio: userDetails.bio,
         age: userDetails.age,
         gender: userDetails.gender,
+        genderPreference: userDetails.genderPreference,
         lookingFor: userDetails.lookingFor,
         location: userDetails.location
     })
@@ -34,6 +35,15 @@ function EditProfile({userDetails, viewChange, needsRefresh}) {
         const newLookingFors = selectedLookingFor.includes(looking) ? selectedLookingFor.filter(item => item !== looking) : [...selectedLookingFor, looking]
         setSelectedLookingFor(newLookingFors);
         handleChange('lookingFor', newLookingFors);
+    };
+
+    // List & logic for "gender preference"
+    const genderList = ['male', 'female', 'other'];
+    const [selectedGenderPreference, setSelectedGenderPreference] = useState<string[]>(userDetails.genderPreference);
+    const toggleGenderPreference = (gender: string) => {
+        const newGenderPreference = selectedGenderPreference.includes(gender) ? selectedGenderPreference.filter(item => item !== gender) : [...selectedGenderPreference, gender]
+        setSelectedGenderPreference(newGenderPreference);
+        handleChange('genderPreference', newGenderPreference);
     };
 
     // Profile picture logic
@@ -251,6 +261,22 @@ function EditProfile({userDetails, viewChange, needsRefresh}) {
                                 }`}
                             >
                                 {looking}
+                            </button>
+                        ))}
+                    </div>
+
+                    <p className="text-[#adaaaa] mt-2">//select <span className="text-[#D8FF80]">gender_preference</span></p>
+                    <div className="flex flex-wrap gap-2">
+                        {genderList.map((gender) => (
+                            <button
+                                type="button"
+                                key={gender}
+                                onClick={() => toggleGenderPreference(gender)}
+                                className={`cursor-pointer px-3 py-1 rounded-xl text-sm text-black transition-colors ${
+                                    selectedGenderPreference.includes(gender) ? "bg-[#C0FF00] text-[#141F00] hover:bg-[#D8FF80] hover:text-[#384E00] transition-all" : "bg-[#403D39] text-[#121212] hover:bg-[#6B6562] hover:text-[#1c1b1b] transition-all"
+                                }`}
+                            >
+                                {gender}
                             </button>
                         ))}
                     </div>
