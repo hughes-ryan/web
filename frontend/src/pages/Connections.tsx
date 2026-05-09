@@ -4,10 +4,6 @@ import { useAuth } from '../hooks/useAuth';
 import { useFetchChatDetails } from '../hooks/useFetchChatDetails.tsx';
 import { websocketService } from '../services/websocketService';
 
-type Connection = {
-    id: number;
-};
-
 type UserDetails = {
     nickname: string;
     imageUrl: string;
@@ -66,11 +62,10 @@ function Connections() {
                     throw new Error('Failed to fetch connections');
                 }
 
-                const connections: Connection[] = await connectionsRes.json();
+                const connections: number[] = await connectionsRes.json();
 
                 const enriched = await Promise.all(
-                    connections.map(async (connection) => {
-                        const userId = connection.id;
+                    connections.map(async (userId) => {
 
                         const userRes = await fetch(`http://localhost:8085/users/${userId}`, {
                             headers: { Authorization: `Bearer ${token}` },

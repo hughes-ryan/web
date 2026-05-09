@@ -1,6 +1,5 @@
 package com.backend.matchme.service;
 
-import com.backend.matchme.dto.connections.ConnectionIdDTO;
 import com.backend.matchme.dto.connections.ConnectionResponseDTO;
 import com.backend.matchme.dto.connections.RecommendationsResponseDTO;
 import com.backend.matchme.entity.Connection;
@@ -97,11 +96,12 @@ public class ConnectionService {
         connectionRepository.save(conn);
     }
 
-    public List<ConnectionIdDTO> getConnectedIds(Long userId) {
+    public List<Long> getConnectedIds(Long userId) {
         User user = userRepository.findById(userId).orElseThrow(() -> new ResourceNotFoundException("User not found"));
         return connectionRepository.findByStatusAndRequesterOrStatusAndReceiver(ConnectionStatus.ACCEPTED, user, ConnectionStatus.ACCEPTED, user)
                 .stream()
-                .map(c -> new ConnectionIdDTO(c.getRequester().getId().equals(userId) ? c.getReceiver().getId() : c.getRequester().getId())).toList();
+                .map(c -> c.getRequester().getId().equals(userId) ? c.getReceiver().getId() : c.getRequester().getId())
+                .toList();
 
     }
 

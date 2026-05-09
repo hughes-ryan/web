@@ -1,6 +1,5 @@
 package com.backend.matchme.controller;
 
-import com.backend.matchme.dto.connections.ConnectionIdDTO;
 import com.backend.matchme.dto.connections.ConnectionResponseDTO;
 import com.backend.matchme.dto.connections.RecommendationsResponseDTO;
 import com.backend.matchme.service.ConnectionService;
@@ -22,7 +21,7 @@ public class ConnectionController {
     }
 
     @GetMapping("/connections")
-    public List<ConnectionIdDTO> getConnections(@AuthenticationPrincipal Long userId) {
+    public List<Long> getConnections(@AuthenticationPrincipal Long userId) {
         return connectionService.getConnectedIds(userId);
     }
 

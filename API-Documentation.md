@@ -206,15 +206,9 @@ Tokens are obtained from the login endpoint.
 #### Get Connections
 - **Endpoint**: `GET /connections`
 - **Description**: Get user's connections
-- **Response**: Array of `ConnectionResponseDTO`
+- **Response**: Array of user IDs
   ```json
-  [
-    {
-      "userA": "string",
-      "userB": "string",
-      "status": "string"
-    }
-  ]
+  [1, 2, 3]
   ```
 - **Auth Required**: Yes
 
@@ -432,11 +426,7 @@ interface ProfileImageUploadResponse {
 }
 
 // Connections
-interface Connection {
-  userA: string;
-  userB: string;
-  status: string;
-}
+type ConnectionIds = number[];
 
 interface RecommendationsResponse {
   ids: number[];
