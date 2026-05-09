@@ -12,7 +12,6 @@ public class MatchMeApplication {
         // ensure the JVM default timezone is UTC so date/time handling is consistent
         TimeZone.setDefault(TimeZone.getTimeZone("UTC"));
         Dotenv dotenv = Dotenv.configure()
-                .directory("backend") // backend folder
                 .ignoreIfMissing()
                 .load();
 
