@@ -190,7 +190,7 @@ public class ProfileService {
 
     public UserProfileInterestDTO getProfileInterest(Long id) {
         Profile profile = getAuthorizedProfileOrThrow(id);
-        return new UserProfileInterestDTO(profile.getId(), profile.getInterest());
+        return new UserProfileInterestDTO(profile.getId(), profile.getBio());
     }
 
     public UserProfileBioDTO getProfileBio(Long id) {
