@@ -1,5 +1,8 @@
 package com.backend.matchme.controller;
 
+import com.backend.matchme.dto.endpoints.UserProfileAboutDTO;
+import com.backend.matchme.dto.endpoints.UserProfileBioDTO;
+import com.backend.matchme.dto.endpoints.UserSummaryDTO;
 import com.backend.matchme.dto.profile.EditProfileDTO;
 import com.backend.matchme.dto.profile.ProfileImageUploadResponseDTO;
 import com.backend.matchme.dto.profile.ProfileResponseDTO;
@@ -17,9 +20,19 @@ public class ProfileController {
         this.profileService = profileService;
     }
 
-    @GetMapping({"/me", "/me/profile", "/me/bio"})
-    public ProfileResponseDTO getProfile() {
-        return profileService.getProfile();
+    @GetMapping("/me")
+    public UserSummaryDTO getProfile() {
+        return profileService.getMySummary();
+    }
+
+    @GetMapping("/me/profile")
+    public UserProfileAboutDTO getMyAbout() {
+        return profileService.getMyAbout();
+    }
+
+    @GetMapping("/me/bio")
+    public UserProfileBioDTO getMyBio() {
+        return profileService.getMyBio();
     }
 
     @GetMapping("/profile/{id}")

@@ -1,5 +1,6 @@
 package com.backend.matchme.service;
 
+import com.backend.matchme.dto.endpoints.UserProfileAboutDTO;
 import com.backend.matchme.dto.endpoints.UserProfileBioDTO;
 import com.backend.matchme.dto.endpoints.UserProfileInterestDTO;
 import com.backend.matchme.dto.endpoints.UserSummaryDTO;
@@ -66,6 +67,33 @@ public class ProfileService {
         return ProfileMapper.toProfileResponseDTO(profile, true);
     }
 
+    public UserProfileBioDTO getMyBio() {
+        User user = getAuthPrinciple.getAuthenticatedUser();
+        Profile profile = profileRepository.findById(user.getId()).orElseThrow(() -> new ResourceNotFoundException("User not found: " + user.getId()));
+        return new UserProfileBioDTO(
+                profile.getId(),
+                profile.getBio(),
+                profile.getAge(),
+                profile.getGender(),
+                profile.getLookingFor(),
+                profile.getGenderPreference(),
+                profile.getInterest(),
+                profile.getUser().getLocation()
+        );
+    }
+
+    public UserProfileAboutDTO getMyAbout() {
+        User user = getAuthPrinciple.getAuthenticatedUser();
+        Profile profile = profileRepository.findById(user.getId()).orElseThrow(() -> new ResourceNotFoundException("User not found: " + user.getId()));
+        return new UserProfileAboutDTO(profile.getBio());
+    }
+
+    public UserSummaryDTO getMySummary() {
+        User user = getAuthPrinciple.getAuthenticatedUser();
+        Profile profile = profileRepository.findById(user.getId()).orElseThrow(() -> new ResourceNotFoundException("User not found: " + user.getId()));
+        return new UserSummaryDTO(profile.getId(), profile.getNickname(), profile.getImageUrl());
+    }
+
     public ProfileResponseDTO getProfileWithId(Long id) {
         User me = getAuthPrinciple.getAuthenticatedUser();
         Profile target = getAuthorizedProfileOrThrow(id);
@@ -88,10 +116,10 @@ public class ProfileService {
     }
 
     public ProfileResponseDTO editProfile(EditProfileDTO newProfileData) {
-        if(newProfileData.nickname().length() > 25) {
-            throw new InvalidProfileAttributeException("Nickname too Long. Max 25 characters(current size: " + newProfileData.nickname().length() + ")" );
+        if (newProfileData.nickname().length() > 25) {
+            throw new InvalidProfileAttributeException("Nickname too Long. Max 25 characters(current size: " + newProfileData.nickname().length() + ")");
         }
-        if(newProfileData.bio().length() > 254) {
+        if (newProfileData.bio().length() > 254) {
             throw new InvalidProfileAttributeException("Bio too long. Max 254 char. current size = " + newProfileData.bio().length());
         }
 
@@ -167,7 +195,14 @@ public class ProfileService {
 
     public UserProfileBioDTO getProfileBio(Long id) {
         Profile profile = getAuthorizedProfileOrThrow(id);
-        return new UserProfileBioDTO(profile.getId(), profile.getBio());
+        return new UserProfileBioDTO(profile.getId(),
+                profile.getBio(),
+                profile.getAge(),
+                profile.getGender(),
+                profile.getLookingFor(),
+                profile.getGenderPreference(),
+                profile.getInterest(),
+                profile.getUser().getLocation());
     }
 
     private Profile getAuthorizedProfileOrThrow(Long targetId) {
