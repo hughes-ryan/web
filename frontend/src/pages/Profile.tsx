@@ -53,14 +53,47 @@ function Profile({ isConnection }: { isConnection?: boolean }) {
         if (isConnection === undefined && needsRefresh) {
             async function fetchProfile() {
                 try {
-                    const userProfileResponse = await fetch("http://localhost:8085/me/profile", {
-                        method: "GET",
-                        headers: {
-                            Authorization: `Bearer ${token}`,
-                        },
+                    const [summaryResponse, aboutResponse, bioResponse] = await Promise.all([
+                        fetch("http://localhost:8085/me", {
+                            method: "GET",
+                            headers: {
+                                Authorization: `Bearer ${token}`,
+                            },
+                        }),
+                        fetch("http://localhost:8085/me/profile", {
+                            method: "GET",
+                            headers: {
+                                Authorization: `Bearer ${token}`,
+                            },
+                        }),
+                        fetch("http://localhost:8085/me/bio", {
+                            method: "GET",
+                            headers: {
+                                Authorization: `Bearer ${token}`,
+                            },
+                        }),
+                    ]);
+
+                    if (!summaryResponse.ok || !aboutResponse.ok || !bioResponse.ok) {
+                        throw new Error("Failed to fetch profile data.");
+                    }
+
+                    const summaryDetails = await summaryResponse.json();
+                    const aboutDetails = await aboutResponse.json();
+                    const bioDetails = await bioResponse.json();
+
+                    setUserDetails({
+                        id: summaryDetails.id,
+                        nickname: summaryDetails.nickname,
+                        imageUrl: summaryDetails.imageUrl,
+                        bio: aboutDetails.aboutMe ?? bioDetails.bio,
+                        age: bioDetails.age,
+                        gender: bioDetails.gender,
+                        location: bioDetails.location,
+                        interest: bioDetails.interest,
+                        genderPreference: bioDetails.genderPreference,
+                        lookingFor: bioDetails.lookingFor,
                     });
-                    const userProfileDetails = await userProfileResponse.json();
-                    setUserDetails(userProfileDetails);
                 } catch (error) {
                     console.error("Failed to fetch profile:", error);
                 } finally {
